@@ -1847,6 +1847,8 @@ const goTo = hash => { closeSheet(); location.hash = hash };
 // Data arriving redraws the page. Each animation is told how long the page has been showing,
 // so it carries on from there instead of starting again.
 let shownHash = null, shownAt = 0;
+// leaving a page forgets it, so its animation plays again next time (true: runs before the page is redrawn)
+addEventListener('hashchange', () => { shownHash = null }, true);
 function animated(node) {
   if (location.hash !== shownHash) { shownHash = location.hash; shownAt = performance.now() }
   node.style.setProperty('--since', (shownAt - performance.now()) + 'ms');
